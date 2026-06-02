@@ -24,7 +24,7 @@ class WalletService implements WalletServiceInterface
     public function deposit(TransactionData $data): Wallet
     {
         return DB::transaction(function () use ($data) {
-            $wallet = Wallet::where('id', $data->walletId)->lockForUpdate()->firstOrFail();
+            $wallet = Wallet::whereId($data->walletId)->lockForUpdate()->firstOrFail();
             
             $wallet->increment('balance', $data->amount);
             
@@ -38,7 +38,7 @@ class WalletService implements WalletServiceInterface
     {
         return DB::transaction(function () use ($data) {
             // 1. القفل المتشائم لمنع الـ Race Condition
-            $wallet = Wallet::where('id', $data->walletId)->lockForUpdate()->firstOrFail();
+            $wallet = Wallet::whereId($data->walletId)->lockForUpdate()->firstOrFail();
 
             // 2. حساب العمولة ديناميكياً
             $fee = $this->feeStrategy->calculate($data->amount, $wallet->id);

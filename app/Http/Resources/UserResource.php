@@ -20,6 +20,7 @@ class UserResource extends JsonResource
             'email' => $this->email,
             // سنيور تريكة: نرجع المحفظة مع المستخدم لو موجودة
             'wallet' => [
+                'id'       => intval($this->id),
                 'balance'  => (float) $this->wallet?->balance ?? 0,
                 'currency' => $this->wallet?->currency ?? 'USD',
             ],
